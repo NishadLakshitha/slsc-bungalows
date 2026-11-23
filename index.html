@@ -490,19 +490,19 @@
                 </svg>
               </div>
               <div id="directoryAdminAddBtnWrap" class="hidden flex items-center gap-2">
-            <button onclick="switchPersonnelTab('single', true)" class="px-3 py-1.5 rounded-xl bg-slsc-blue hover:bg-slsc-navy text-white text-xs font-bold shadow transition cursor-pointer">
-              + Add Officer / OR
-            </button>
-            <button onclick="switchPersonnelTab('bulk')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer">
-              Paste Excel
-            </button>
-            <button onclick="downloadPersonnelCSV()" class="px-3 py-1.5 rounded-xl bg-slsc-navy hover:bg-slsc-blue text-white text-xs font-bold shadow transition flex items-center gap-1 cursor-pointer" title="Export Personnel Roster to CSV">
-              <span>📥 Export CSV</span>
-            </button>
-          </div>
-        </div>
+                <button onclick="switchPersonnelTab('single', true)" class="px-3 py-1.5 rounded-xl bg-slsc-blue hover:bg-slsc-navy text-white text-xs font-bold shadow transition cursor-pointer">
+                  + Add Officer / OR
+                </button>
+                <button onclick="switchPersonnelTab('bulk')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer">
+                  Paste Excel
+                </button>
+                <button onclick="downloadPersonnelCSV()" class="px-3 py-1.5 rounded-xl bg-slsc-navy hover:bg-slsc-blue text-white text-xs font-bold shadow transition flex items-center gap-1 cursor-pointer" title="Export Personnel Roster to CSV">
+                  <span>📥 Export CSV</span>
+                </button>
+              </div>
+            </div>
 
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="bg-slate-50 text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
@@ -574,7 +574,8 @@
               <p>2. Paste directly into the box below and click Import.</p>
             </div>
 
-            <textarea id="bulkPasteTextarea" rows="6" placeholder="O/65001	Lt Col	AB Silva RSP	1 SLSC&#10;O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate-300 font-mono focus:outline-none focus:ring-2 focus:ring-slsc-blue"></textarea>
+            <textarea id="bulkPasteTextarea" rows="6" placeholder="O/65001	Lt Col	AB Silva RSP	1 SLSC
+O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate-300 font-mono focus:outline-none focus:ring-2 focus:ring-slsc-blue"></textarea>
 
             <div class="flex items-center justify-between flex-wrap gap-2">
               <span class="text-[11px] text-slate-500">Supports tab-separated or comma-separated rows.</span>
@@ -622,7 +623,7 @@
                 <option value="Diyathalawa">2. Diyathalawa</option>
                 <option value="Minneriya">3. Minneriya</option>
                 <option value="Kandy">4. Kandy</option>
-                <option value="Menerigama">5. Menerigama</option>
+                <option value="Padukka">5. Padukka</option>
                 <option value="Kilinochchi">6. Kilinochchi</option>
               </select>
             </div>
@@ -968,13 +969,13 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // -----------------------------------------------------------------------
-    // OFFICIAL TARIFF RATES DATA (TRANSLATED TO ENGLISH & ORGANIZED)
+    // OFFICIAL TARIFF RATES DATA
     // -----------------------------------------------------------------------
     const INITIAL_TARIFFS = [
       { id: 't1', no: '1', filterKey: 'Anuradhapura', unit: '4 SLSC (Anuradhapura)', item: 'Grade I Holiday Bungalow (3 x AC Rooms)', slsc: '3,000.00', other: '6,000.00', civil: '12,000.00' },
       { id: 't2', no: '1', filterKey: 'Anuradhapura', unit: '4 SLSC (Anuradhapura)', item: 'Grade II Officer / ORs Bungalow (2 x AC, 1 x Non-AC)', slsc: '2,000.00', other: '4,000.00', civil: '8,000.00' },
-      { id: 't3', no: '1', filterKey: 'Anuradhapura', unit: '4 SLSC (Anuradhapura)', item: 'Dormitory (7 Double Beds - 14 Persons)', slsc: '2,500.00', other: '5,000.00', civil: '8,500.00' },
-      
+      { id: 't3', no: '1', filterKey: 'Anuradhapura', item: 'Dormitory (7 Double Beds - 14 Persons)', slsc: '2,500.00', other: '5,000.00', civil: '8,500.00' },
+
       { id: 't4', no: '2', filterKey: 'Diyathalawa', unit: '7 SLSC (Diyathalawa)', item: 'Ground Floor Hall & Rooms (2 Rooms / 16 Persons)', slsc: '5,000.00', other: '10,000.00', civil: '15,000.00' },
       { id: 't5', no: '2', filterKey: 'Diyathalawa', unit: '7 SLSC (Diyathalawa)', item: 'First Floor (3 Rooms / 10 Persons)', slsc: '3,000.00', other: '6,000.00', civil: '15,000.00' },
       { id: 't6', no: '2', filterKey: 'Diyathalawa', unit: '7 SLSC (Diyathalawa)', item: 'Second Floor - Function Hall (Up to 50 persons)', slsc: '15,000.00', other: '30,000.00', civil: '50,000.00' },
@@ -988,13 +989,12 @@
       { id: 't12', no: '4', filterKey: 'Kandy', unit: 'Signal School (Kandy)', item: 'Knuckles View Bungalow (2 Rooms)', slsc: '3,000.00', other: '6,000.00', civil: '8,000.00' },
       { id: 't13', no: '4', filterKey: 'Kandy', unit: 'Signal School (Kandy)', item: 'Breezy Cottage (Lt Col & above - 1 Room)', slsc: '2,000.00', other: '4,000.00', civil: '7,500.00' },
 
-      { id: 't14', no: '5', filterKey: 'Menerigama', unit: '5 SLSC (Menerigama)', item: 'Pool Site Rooms (2 Rooms)', slsc: '1,500.00', other: '2,500.00', civil: '3,000.00' },
-      { id: 't15', no: '5', filterKey: 'Menerigama', unit: '5 SLSC (Menerigama)', item: 'Cabanas (3 x 4 = 12 Units)', slsc: '3,000.00', other: '5,000.00', civil: '7,500.00' },
-      { id: 't16', no: '5', filterKey: 'Menerigama', unit: '5 SLSC (Menerigama)', item: 'Swimming Pool Area (For small groups)', slsc: '4,000.00', other: '7,000.00', civil: '15,000.00' },
-      { id: 't17', no: '5', filterKey: 'Menerigama', unit: '5 SLSC (Menerigama)', item: 'Swimming Pool Area (For large groups above 20)', slsc: '5,000.00', other: '9,000.00', civil: '20,000.00' },
-      { id: 't18', no: '5', filterKey: 'Menerigama', unit: '5 SLSC (Menerigama)', item: 'Swimwear Usage Fee (For Civilian Guests)', slsc: '200.00', other: '200.00', civil: '200.00' },
+      { id: 't14', no: '5', filterKey: 'Padukka', unit: '5 SLSC (Padukka)', item: 'Pool Site Rooms (2 Rooms)', slsc: '1,500.00', other: '2,500.00', civil: '3,000.00' },
+      { id: 't15', no: '5', filterKey: 'Padukka', unit: '5 SLSC (Padukka)', item: 'Cabanas (3 Units)', slsc: '3,000.00', other: '5,000.00', civil: '7,500.00' },
+      { id: 't16', no: '5', filterKey: 'Padukka', unit: '5 SLSC (Padukka)', item: 'Location for functions', slsc: '4,000.00', other: '7,000.00', civil: '15,000.00' },
+      { id: 't17', no: '5', filterKey: 'Padukka', unit: '5 SLSC (Padukka)', item: 'Entire bungalow', slsc: '8,000.00', other: '14,000.00', civil: '25,000.00' },
 
-      { id: 't19', no: '6', filterKey: 'Kilinochchi', unit: '1 SLSC (Kilinochchi)', item: 'Cabana (Per Unit)', slsc: '1,500.00', other: '2,500.00', civil: '3,500.00' }
+      { id: 't18', no: '6', filterKey: 'Kilinochchi', unit: '1 SLSC (Kilinochchi)', item: 'Cabana (Per Unit)', slsc: '1,500.00', other: '2,500.00', civil: '3,500.00' }
     ];
 
     // -----------------------------------------------------------------------
@@ -1062,7 +1062,9 @@
           { id: 'padu_pool_2', name: 'Pool Site Room 2', capacity: '01 Room', ac: 'A/C', allowIndividualRooms: false, rooms: [{ id: 'room', name: 'Pool Site Room 2', type: 'A/C' }] },
           { id: 'padu_cabana_1', name: 'Cabana 1', capacity: '01 Room', ac: 'A/C', allowIndividualRooms: false, rooms: [{ id: 'cabana', name: 'Cabana 1', type: 'A/C' }] },
           { id: 'padu_cabana_2', name: 'Cabana 2', capacity: '01 Room', ac: 'A/C', allowIndividualRooms: false, rooms: [{ id: 'cabana', name: 'Cabana 2', type: 'A/C' }] },
-          { id: 'padu_cabana_3', name: 'Cabana 3', capacity: '01 Room', ac: 'A/C', allowIndividualRooms: false, rooms: [{ id: 'cabana', name: 'Cabana 3', type: 'A/C' }] }
+          { id: 'padu_cabana_3', name: 'Cabana 3', capacity: '01 Room', ac: 'A/C', allowIndividualRooms: false, rooms: [{ id: 'cabana', name: 'Cabana 3', type: 'A/C' }] },
+          { id: 'padu_functions', name: 'Location for functions', capacity: 'Function Area / Venue', ac: 'A/C / Open', allowIndividualRooms: false, rooms: [{ id: 'functions', name: 'Location for functions', type: 'A/C / Open' }] },
+          { id: 'padu_entire', name: 'Entire bungalow', capacity: 'Complete Bungalow (All Units)', ac: 'A/C', isEntireBungalow: true, allowIndividualRooms: false, rooms: [{ id: 'entire', name: 'Entire bungalow', type: 'A/C' }] }
         ]
       }
     ];
@@ -1102,7 +1104,7 @@
     const state = {
       activeMainTab: 'availability',
       isAdmin: false,
-      adminPasscode: 'slsc2027', // Secured default passcode
+      adminPasscode: 'slsc2027',
       selectedBungalowId: 'diyathalawa',
       calendarBungalowId: 'ALL',
       selectedDate: todayStr,
@@ -1120,7 +1122,7 @@
     window.state = state;
 
     // -----------------------------------------------------------------------
-    // 4. HELPER UTILITIES
+    // 4. HELPER UTILITIES (INCLUDING ENTIRE BUNGALOW / SUB-UNIT CONFLICT LOGIC)
     // -----------------------------------------------------------------------
     function addDaysISO(isoDate, days) {
       const [y, m, d] = isoDate.split('-').map(Number);
@@ -1156,6 +1158,37 @@
     function getUnitById(bungalowId, unitId) {
       const b = getBungalowById(bungalowId);
       return b.units.find(u => u.id === unitId) || b.units[0];
+    }
+
+    // Returns true if booking bk applies to unitId within bungalowId
+    // If "Entire bungalow" (padu_entire) is booked, it blocks all units in that bungalow.
+    // If any individual unit in that bungalow is booked, it blocks "Entire bungalow" (padu_entire).
+    function doesBookingAffectUnit(bungalowId, unitId, bk) {
+      if (bk.bungalowId !== bungalowId) return false;
+      if (bk.unitId === unitId) return true;
+      const targetUnit = getUnitById(bungalowId, unitId);
+      const bookedUnit = getUnitById(bungalowId, bk.unitId);
+      if (bookedUnit?.isEntireBungalow || targetUnit?.isEntireBungalow) {
+        return true;
+      }
+      return false;
+    }
+
+    // Counts effective booked units on a given date for a bungalow
+    // If "Entire bungalow" is booked, all units in that bungalow are considered booked.
+    function getBookedUnitCountForDate(bungalowId, targetDate, filteredBookings = null) {
+      const b = getBungalowById(bungalowId);
+      const source = filteredBookings || state.bookings;
+      const dayBookings = source.filter(bk => bk.bungalowId === bungalowId && isDateOccupiedByBooking(targetDate, bk));
+      if (dayBookings.length === 0) return 0;
+
+      const hasEntire = dayBookings.some(bk => {
+        const u = getUnitById(bungalowId, bk.unitId);
+        return !!u?.isEntireBungalow;
+      });
+      if (hasEntire) return b.units.length;
+
+      return new Set(dayBookings.map(bk => bk.unitId)).size;
     }
 
     function showToast(message, type = 'success') {
@@ -1200,6 +1233,13 @@
       form.dataset.officerRank = person.rank;
       form.dataset.officerName = person.name;
       form.dataset.officerUnit = person.unit || '';
+    };
+
+    window.selectPersonnelByIndex = function (idx) {
+      const list = window._lastAutocompleteMatches || [];
+      if (list[idx]) {
+        window.selectPersonnelItem(list[idx]);
+      }
     };
 
     window.confirmDeletePersonnel = function (docId) {
@@ -1500,7 +1540,7 @@
 
         const roomNamesStr = (u.allowIndividualRooms && bk.selectedRooms && u.rooms)
           ? u.rooms.filter(r => bk.selectedRooms.includes(r.id)).map(r => r.name).join(', ')
-          : 'Complete Floor / Unit';
+          : (u.isEntireBungalow ? 'Entire Bungalow' : 'Complete Floor / Unit');
 
         return `
           <tr class="hover:bg-slate-50 transition">
@@ -1567,7 +1607,7 @@
 
       const conflictingBookings = state.bookings.filter(bk => {
         if (editId && bk.id === editId) return false;
-        if (bk.bungalowId !== bId || bk.unitId !== uId) return false;
+        if (!doesBookingAffectUnit(bId, uId, bk)) return false;
         return doDateRangesOverlap(checkIn, checkOut, bk.checkIn, bk.checkOut);
       });
 
@@ -1647,7 +1687,7 @@
 
       const conflictingBookings = state.bookings.filter(bk => {
         if (editId && bk.id === editId) return false;
-        if (bk.bungalowId !== bId || bk.unitId !== uId) return false;
+        if (!doesBookingAffectUnit(bId, uId, bk)) return false;
         return doDateRangesOverlap(checkIn, checkOut, bk.checkIn, bk.checkOut);
       });
 
@@ -1656,6 +1696,12 @@
 
       if (unit.allowIndividualRooms && unit.rooms && unit.rooms.length > 1) {
         conflictingBookings.forEach(bk => {
+          const bookedUnit = getUnitById(bId, bk.unitId);
+          if (bookedUnit?.isEntireBungalow) {
+            roomConflict = true;
+            conflictMsg = `Entire Bungalow is already booked by ${bk.officerRank} ${bk.officerName} (${bk.officerOffrNo}) from ${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}.`;
+            return;
+          }
           const bookedRooms = bk.selectedRooms || [];
           const overlap = selectedRooms.some(rId => bookedRooms.includes(rId));
           if (overlap) {
@@ -1668,7 +1714,8 @@
         if (conflictingBookings.length > 0) {
           roomConflict = true;
           const bk = conflictingBookings[0];
-          conflictMsg = `Complete Floor/Unit already booked by ${bk.officerRank} ${bk.officerName} (${bk.officerOffrNo}) from ${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}.`;
+          const bookedUnit = getUnitById(bId, bk.unitId);
+          conflictMsg = `${bookedUnit.name} already booked by ${bk.officerRank} ${bk.officerName} (${bk.officerOffrNo}) from ${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}.`;
         }
       }
 
@@ -1699,14 +1746,16 @@
         return `${p.offrNo} ${p.rank} ${p.name} ${p.unit}`.toLowerCase().includes(q);
       });
 
+      window._lastAutocompleteMatches = matches;
+
       if (matches.length === 0) {
         dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">No matching personnel found. Click "+ Add New Person" above.</div>`;
         dropdown.classList.remove('hidden');
         return;
       }
 
-      dropdown.innerHTML = matches.map(p => `
-        <div onclick='window.selectPersonnelItem(${JSON.stringify(p)})' class="p-2.5 hover:bg-blue-50 cursor-pointer transition flex items-center justify-between">
+      dropdown.innerHTML = matches.map((p, idx) => `
+        <div onclick="window.selectPersonnelByIndex(${idx})" class="p-2.5 hover:bg-blue-50 cursor-pointer transition flex items-center justify-between">
           <div>
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slsc-navy text-white">${p.offrNo}</span>
@@ -2070,6 +2119,18 @@
       }
     };
 
+    function triggerCsvDownload(csvString, filename) {
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     window.downloadBookingsCSV = function () {
       if (!state.isAdmin) return;
       if (state.bookings.length === 0) {
@@ -2077,8 +2138,7 @@
         return;
       }
 
-      let csvContent = "data:text/csv;charset=utf-8,";
-      csvContent += "Booking ID,Bungalow,Unit/Floor,Officer No,Rank,Name,Unit,Check-In,Check-Out,Contact Phone,Remarks\r\n";
+      let csvContent = "Booking ID,Bungalow,Unit/Floor,Officer No,Rank,Name,Unit,Check-In,Check-Out,Contact Phone,Remarks\r\n";
 
       state.bookings.forEach(bk => {
         const b = getBungalowById(bk.bungalowId);
@@ -2099,13 +2159,7 @@
         csvContent += row.join(",") + "\r\n";
       });
 
-      const encodedUri = encodeURI(csvContent);
-      const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `SLSC_Bookings_Report_${new Date().toISOString().slice(0,10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      triggerCsvDownload(csvContent, `SLSC_Bookings_Report_${new Date().toISOString().slice(0,10)}.csv`);
       showToast('Bookings CSV downloaded successfully!');
     };
 
@@ -2116,8 +2170,7 @@
         return;
       }
 
-      let csvContent = "data:text/csv;charset=utf-8,";
-      csvContent += "Officer No,Rank,Name with Initials & Decorations,Unit,Contact Phone,Notes\r\n";
+      let csvContent = "Officer No,Rank,Name with Initials & Decorations,Unit,Contact Phone,Notes\r\n";
 
       state.personnel.forEach(p => {
         const row = [
@@ -2131,13 +2184,7 @@
         csvContent += row.join(",") + "\r\n";
       });
 
-      const encodedUri = encodeURI(csvContent);
-      const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `SLSC_Personnel_Directory_${new Date().toISOString().slice(0,10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      triggerCsvDownload(csvContent, `SLSC_Personnel_Directory_${new Date().toISOString().slice(0,10)}.csv`);
       showToast('Personnel Directory CSV downloaded successfully!');
     };
 
@@ -2202,8 +2249,7 @@
       container.innerHTML = BUNGALOWS.map(b => {
         const isSelected = b.id === state.selectedBungalowId;
         const totalUnits = b.units.length;
-        const activeBookings = state.bookings.filter(bk => bk.bungalowId === b.id && isDateOccupiedByBooking(targetDate, bk));
-        const bookedCount = new Set(activeBookings.map(bk => bk.unitId)).size;
+        const bookedCount = getBookedUnitCountForDate(b.id, targetDate);
 
         let dotColor = 'bg-emerald-500';
         if (bookedCount > 0 && bookedCount < totalUnits) dotColor = 'bg-amber-500';
@@ -2231,6 +2277,7 @@
       const formattedDate = targetDate === todayStr ? `Today (${formatDisplayDate(targetDate)})` : formatDisplayDate(targetDate);
 
       const activeBookings = state.bookings.filter(bk => bk.bungalowId === b.id && isDateOccupiedByBooking(targetDate, bk));
+      const entireBungalowBooking = activeBookings.find(bk => getUnitById(b.id, bk.unitId)?.isEntireBungalow);
 
       document.getElementById('selectedBungalowNumber').textContent = `BUNGALOW ${b.number}`;
       document.getElementById('selectedBungalowLocation').textContent = b.location;
@@ -2242,21 +2289,32 @@
 
       const subUnitsContainer = document.getElementById('subUnitsList');
       subUnitsContainer.innerHTML = b.units.map(unit => {
-        const unitBookings = activeBookings.filter(bk => bk.unitId === unit.id);
-        const isFullyBooked = unitBookings.length > 0 && (!unitBookings[0].selectedRooms || unitBookings[0].selectedRooms.length >= (unit.rooms?.length || 1));
+        const directUnitBookings = activeBookings.filter(bk => bk.unitId === unit.id);
+        const isBlockedByEntire = !unit.isEntireBungalow && !!entireBungalowBooking;
+        const isBooked = directUnitBookings.length > 0 || isBlockedByEntire;
+
+        let statusLabel = 'Available';
+        let statusClass = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+        if (directUnitBookings.length > 0) {
+          statusLabel = 'Booked';
+          statusClass = 'bg-rose-100 text-rose-800 border-rose-300';
+        } else if (isBlockedByEntire) {
+          statusLabel = 'Booked (Entire)';
+          statusClass = 'bg-rose-100 text-rose-800 border-rose-300';
+        }
 
         let roomStatusHtml = '';
         if (unit.rooms && unit.rooms.length > 1) {
-          const isUnitBooked = unitBookings.length > 0;
+          const isUnitBooked = isBooked;
           const bookedRoomIds = new Set();
-          unitBookings.forEach(bk => {
+          directUnitBookings.forEach(bk => {
             if (bk.selectedRooms) bk.selectedRooms.forEach(r => bookedRoomIds.add(r));
           });
 
           roomStatusHtml = `
             <div class="mt-2.5 space-y-1.5 pt-2 border-t border-slate-100">
               ${unit.rooms.map(room => {
-                const isRoomBooked = unit.allowIndividualRooms ? bookedRoomIds.has(room.id) : isUnitBooked;
+                const isRoomBooked = unit.allowIndividualRooms ? (bookedRoomIds.has(room.id) || isBlockedByEntire) : isUnitBooked;
                 return `
                   <div class="flex items-center justify-between text-[11px] bg-slate-50 px-2.5 py-1 rounded-lg">
                     <span class="font-bold text-slate-800">${room.name} <span class="font-normal text-slate-500">(${room.type})</span></span>
@@ -2269,16 +2327,12 @@
         }
 
         return `
-          <div class="rounded-xl p-4 border bg-white border-slate-200 flex flex-col justify-between transition">
+          <div class="rounded-xl p-4 border ${unit.isEntireBungalow ? 'bg-amber-50/40 border-amber-300/80' : 'bg-white border-slate-200'} flex flex-col justify-between transition">
             <div>
               <div class="flex items-start justify-between gap-2">
                 <h5 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${unit.name}</h5>
-                <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                  unitBookings.length > 0
-                    ? 'bg-rose-100 text-rose-800 border border-rose-300'
-                    : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                }">
-                  ${unitBookings.length > 0 ? 'Booked' : 'Available'}
+                <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusClass}">
+                  ${statusLabel}
                 </span>
               </div>
 
@@ -2317,9 +2371,9 @@
       } else {
         inspectorList.innerHTML = activeBookings.map(bk => {
           const unit = getUnitById(b.id, bk.unitId);
-          const roomNamesStr = bk.selectedRooms && unit.rooms
+          const roomNamesStr = bk.selectedRooms && unit.rooms && unit.rooms.length > 1
             ? unit.rooms.filter(r => bk.selectedRooms.includes(r.id)).map(r => `${r.name} (${r.type})`).join(', ')
-            : 'All Rooms';
+            : unit.capacity;
 
           return `
             <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-2xs space-y-1.5">
@@ -2393,7 +2447,7 @@
 
       const relevantBookings = state.bookings.filter(bk => {
         if (calBungalowId !== 'ALL' && bk.bungalowId !== calBungalowId) return false;
-        if (calBungalowId !== 'ALL' && unitFilterVal !== 'ALL' && bk.unitId !== unitFilterVal) return false;
+        if (calBungalowId !== 'ALL' && unitFilterVal !== 'ALL' && !doesBookingAffectUnit(calBungalowId, unitFilterVal, bk)) return false;
         return true;
       });
 
@@ -2405,7 +2459,15 @@
       for (let day = 1; day <= daysInMonth; day++) {
         const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         const dayBookings = relevantBookings.filter(bk => isDateOccupiedByBooking(iso, bk));
-        const uniqueBookedKeys = new Set(dayBookings.map(bk => `${bk.bungalowId}_${bk.unitId}`)).size;
+
+        let uniqueBookedKeys = 0;
+        if (calBungalowId === 'ALL') {
+          uniqueBookedKeys = BUNGALOWS.reduce((sum, b) => sum + getBookedUnitCountForDate(b.id, iso, dayBookings), 0);
+        } else if (unitFilterVal === 'ALL') {
+          uniqueBookedKeys = getBookedUnitCountForDate(calBungalowId, iso, dayBookings);
+        } else {
+          uniqueBookedKeys = dayBookings.length > 0 ? 1 : 0;
+        }
 
         const isSelected = iso === state.selectedDate;
         const isToday = iso === todayStr;
@@ -2529,7 +2591,6 @@
     function checkUrlAdminParam() {
       const params = new URLSearchParams(window.location.search);
       const adminParam = params.get('admin');
-      // Strictly require exact match with the current adminPasscode only
       if (adminParam && adminParam === state.adminPasscode) {
         setAdminMode(true, false);
       }
