@@ -299,6 +299,10 @@
               <option value="ALL">All 6 Bungalows</option>
             </select>
 
+            <select id="scheduleYearFilter" onchange="renderBookingsList()" title="Filter by Year" class="text-xs bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 sm:py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-slsc-blue">
+              <option value="ALL">All Years</option>
+            </select>
+
             <input type="month" id="scheduleMonthFilter" onchange="renderBookingsList()" title="Filter by Month" class="text-xs bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 sm:py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-slsc-blue" />
 
             <select id="scheduleTimeFilter" onchange="renderBookingsList()" class="text-xs bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 sm:py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-slsc-blue">
@@ -529,12 +533,12 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">Offr / Regt No *</label>
-                  <input type="text" id="personOffrNoInput" required placeholder="e.g. O/65123" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slsc-blue" />
+                  <label class="block font-bold text-slate-700 mb-1">Offr / Regt No (Optional)</label>
+                  <input type="text" id="personOffrNoInput" placeholder="e.g. O/65123" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slsc-blue" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">Rank *</label>
-                  <input type="text" id="personRankInput" required placeholder="e.g. Lt Col, Maj" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slsc-blue" />
+                  <label class="block font-bold text-slate-700 mb-1">Rank (Optional)</label>
+                  <input type="text" id="personRankInput" placeholder="e.g. Lt Col, Maj, Mr" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slsc-blue" />
                 </div>
               </div>
 
@@ -545,11 +549,11 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">Unit</label>
+                  <label class="block font-bold text-slate-700 mb-1">Unit (Optional)</label>
                   <input type="text" id="personUnitInput" placeholder="e.g. 1 SLSC, 3 SLSC" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slsc-blue" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">Contact Phone</label>
+                  <label class="block font-bold text-slate-700 mb-1">Contact Phone (Optional)</label>
                   <input type="tel" id="personPhoneInput" placeholder="e.g. 077 123 4567" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slsc-blue" />
                 </div>
               </div>
@@ -770,14 +774,14 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
         <!-- SMART PERSONNEL AUTOCOMPLETE SEARCH -->
         <div class="relative">
           <div class="flex items-center justify-between mb-1">
-            <label class="block text-xs font-bold text-slate-700">5. Officer / Personnel (Type Name, Rank, or Offr No) *</label>
+            <label class="block text-xs font-bold text-slate-700">5. Officer / Guest Name (Select or Type New Name) *</label>
             <button type="button" onclick="openQuickAddPersonnelFromBooking()" class="text-[11px] font-bold text-slsc-blue hover:underline cursor-pointer">
-              + Add New Person
+              + Full Form
             </button>
           </div>
 
           <div class="relative">
-            <input type="text" id="personnelSearchInput" autocomplete="off" oninput="handlePersonnelAutocomplete(this.value)" onfocus="handlePersonnelAutocomplete(this.value)" placeholder="Start typing e.g. 'Bandaranayake', '62717', 'Brig', '3 SLSC'..." class="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-slsc-blue" />
+            <input type="text" id="personnelSearchInput" autocomplete="off" oninput="handlePersonnelAutocomplete(this.value)" onfocus="handlePersonnelAutocomplete(this.value)" placeholder="Search existing officer OR type any new name..." class="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-slsc-blue" />
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -795,13 +799,13 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
           <!-- Selected Officer Confirmation Card -->
           <div id="selectedPersonnelCard" class="hidden mt-2 bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-2">
             <div>
-              <div class="flex items-center gap-2">
+              <div id="selPersonMetaRow" class="flex items-center gap-2">
                 <span id="selPersonOffrNo" class="px-2 py-0.5 rounded bg-slsc-navy text-white text-[11px] font-bold">O/62717</span>
                 <span id="selPersonUnit" class="text-xs font-semibold text-slate-600">3 SLSC</span>
               </div>
               <p id="selPersonFullName" class="text-xs sm:text-sm font-bold text-slate-900 mt-1">Maj Gen KMG Bandaranayake USP ndc psc</p>
             </div>
-            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-lg">Selected ✓</span>
+            <span id="selPersonBadgeText" class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-lg">Selected ✓</span>
           </div>
           <input type="hidden" id="selectedPersonnelId" />
         </div>
@@ -1142,6 +1146,15 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
       return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
+    function getBookingRefCode(booking) {
+      const yearSource = booking?.checkIn || booking?.updatedAt || String(new Date().getFullYear());
+      const year = String(yearSource).slice(0, 4) || String(new Date().getFullYear());
+      const rawId = String(booking?.id || '001');
+      const digits = rawId.replace(/\D/g, '');
+      const seq = digits ? digits.slice(-3).padStart(3, '0') : '001';
+      return `SLSC-${year}-${seq}`;
+    }
+
     function isDateOccupiedByBooking(targetDate, booking) {
       if (booking.checkIn === booking.checkOut) {
         return targetDate === booking.checkIn;
@@ -1212,15 +1225,48 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
     // -----------------------------------------------------------------------
     // 5. GLOBAL ATTACHMENTS
     // -----------------------------------------------------------------------
+    function formatPersonFullDisplay(rank, name) {
+      return [rank, name].map(s => (s || '').trim()).filter(Boolean).join(' ');
+    }
+
+    function hasValidOffrNo(offrNo) {
+      const val = (offrNo || '').trim();
+      return val !== '' && val !== '-' && val.toUpperCase() !== 'N/A';
+    }
+
     window.selectPersonnelItem = function (person) {
+      const fullName = formatPersonFullDisplay(person.rank, person.name);
+      const validOffr = hasValidOffrNo(person.offrNo);
+
       document.getElementById('selectedPersonnelId').value = person.id || person.docId || '';
-      document.getElementById('personnelSearchInput').value = `${person.rank} ${person.name} (${person.offrNo})`;
+      document.getElementById('personnelSearchInput').value = validOffr ? `${fullName} (${person.offrNo})` : fullName;
       document.getElementById('personnelDropdownList').classList.add('hidden');
       document.getElementById('clearSelectedPersonBtn').classList.remove('hidden');
 
-      document.getElementById('selPersonOffrNo').textContent = person.offrNo;
-      document.getElementById('selPersonUnit').textContent = person.unit || 'SLSC';
-      document.getElementById('selPersonFullName').textContent = `${person.rank} ${person.name}`;
+      const metaRow = document.getElementById('selPersonMetaRow');
+      const offrEl = document.getElementById('selPersonOffrNo');
+      const unitEl = document.getElementById('selPersonUnit');
+
+      if (validOffr) {
+        offrEl.textContent = person.offrNo;
+        offrEl.classList.remove('hidden');
+      } else {
+        offrEl.classList.add('hidden');
+      }
+
+      if (person.unit) {
+        unitEl.textContent = person.unit;
+        unitEl.classList.remove('hidden');
+      } else if (!validOffr) {
+        unitEl.textContent = person.isNewGuest ? 'New Guest / Personnel (Will save to Directory)' : 'Guest / Personnel';
+        unitEl.classList.remove('hidden');
+      } else {
+        unitEl.classList.add('hidden');
+      }
+
+      metaRow.classList.remove('hidden');
+      document.getElementById('selPersonFullName').textContent = fullName;
+      document.getElementById('selPersonBadgeText').textContent = person.isNewGuest ? 'New Entry + Book ✓' : 'Selected ✓';
       document.getElementById('selectedPersonnelCard').classList.remove('hidden');
 
       if (person.phone && !document.getElementById('bookingContactPhone').value) {
@@ -1228,10 +1274,24 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
       }
 
       const form = document.getElementById('bookingForm');
-      form.dataset.officerOffrNo = person.offrNo;
-      form.dataset.officerRank = person.rank;
-      form.dataset.officerName = person.name;
-      form.dataset.officerUnit = person.unit || '';
+      form.dataset.officerOffrNo = validOffr ? person.offrNo : '';
+      form.dataset.officerRank = (person.rank || '').trim();
+      form.dataset.officerName = (person.name || '').trim();
+      form.dataset.officerUnit = (person.unit || '').trim();
+      form.dataset.isNewPerson = person.isNewGuest ? 'true' : 'false';
+    };
+
+    window.selectNewTypedPersonnel = function () {
+      const typedName = (document.getElementById('personnelSearchInput').value || '').trim();
+      if (!typedName) return;
+      window.selectPersonnelItem({
+        id: '',
+        offrNo: '',
+        rank: '',
+        name: typedName,
+        unit: '',
+        isNewGuest: true
+      });
     };
 
     window.selectPersonnelByIndex = function (idx) {
@@ -1248,7 +1308,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
 
       document.getElementById('confirmDialogTitle').textContent = 'Delete Personnel Record?';
       document.getElementById('confirmDialogMessage').textContent =
-        `Remove ${p.rank} ${p.name} (${p.offrNo}) from the SLSC directory?`;
+        `Remove ${formatPersonFullDisplay(p.rank, p.name)} from the SLSC directory?`;
 
       const proceedBtn = document.getElementById('confirmDialogProceedBtn');
       proceedBtn.onclick = async () => {
@@ -1259,6 +1319,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
             await deleteDoc(doc(personnelCol, docId));
           } else {
             state.personnel = state.personnel.filter(item => (item.docId !== docId && item.id !== docId));
+            document.getElementById('personnelCountBadge').textContent = state.personnel.length;
             renderPersonnelDirectoryTable();
           }
           showToast('Personnel record deleted.');
@@ -1479,22 +1540,55 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
     window.resetScheduleFilters = function () {
       document.getElementById('scheduleSearchInput').value = '';
       document.getElementById('scheduleBungalowFilter').value = 'ALL';
+      const yearEl = document.getElementById('scheduleYearFilter');
+      if (yearEl) yearEl.value = 'ALL';
       document.getElementById('scheduleMonthFilter').value = '';
       document.getElementById('scheduleTimeFilter').value = 'UPCOMING';
       renderBookingsList();
     };
 
+    function syncScheduleYearOptions() {
+      const yearSelect = document.getElementById('scheduleYearFilter');
+      if (!yearSelect) return;
+
+      const prevValue = yearSelect.value || 'ALL';
+      const yearsSet = new Set([String(new Date().getFullYear())]);
+
+      state.bookings.forEach(bk => {
+        if (bk.checkIn && bk.checkIn.length >= 4) yearsSet.add(bk.checkIn.slice(0, 4));
+        if (bk.checkOut && bk.checkOut.length >= 4) yearsSet.add(bk.checkOut.slice(0, 4));
+      });
+
+      const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+      yearSelect.innerHTML = `<option value="ALL">All Years</option>` +
+        sortedYears.map(yr => `<option value="${yr}">${yr}</option>`).join('');
+
+      if (prevValue === 'ALL' || sortedYears.includes(prevValue)) {
+        yearSelect.value = prevValue;
+      } else {
+        yearSelect.value = 'ALL';
+      }
+    }
+
     window.renderBookingsList = function () {
       const navBadge = document.getElementById('navBookingsCountBadge');
       if (navBadge) navBadge.textContent = state.bookings.length;
 
+      syncScheduleYearOptions();
+
       const search = (document.getElementById('scheduleSearchInput').value || '').toLowerCase().trim();
       const bungalowFilter = document.getElementById('scheduleBungalowFilter').value;
+      const yearFilter = document.getElementById('scheduleYearFilter')?.value || 'ALL';
       const monthFilter = document.getElementById('scheduleMonthFilter').value;
       const timeFilter = document.getElementById('scheduleTimeFilter').value;
 
       const filtered = state.bookings.filter(bk => {
         if (bungalowFilter !== 'ALL' && bk.bungalowId !== bungalowFilter) return false;
+
+        if (yearFilter !== 'ALL') {
+          const inYear = (bk.checkIn && bk.checkIn.startsWith(`${yearFilter}-`)) || (bk.checkOut && bk.checkOut.startsWith(`${yearFilter}-`));
+          if (!inYear) return false;
+        }
 
         if (monthFilter) {
           const inMonth = (bk.checkIn && bk.checkIn.startsWith(monthFilter)) || (bk.checkOut && bk.checkOut.startsWith(monthFilter));
@@ -1540,16 +1634,26 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
         const roomNamesStr = (u.allowIndividualRooms && bk.selectedRooms && u.rooms)
           ? u.rooms.filter(r => bk.selectedRooms.includes(r.id)).map(r => r.name).join(', ')
           : (u.isEntireBungalow ? 'Entire Bungalow' : 'Complete Floor / Unit');
+        const bookingRef = getBookingRefCode(bk);
 
         return `
           <tr class="hover:bg-slate-50 transition">
             <td class="py-3 px-4">
-              <div class="font-bold text-slsc-navy">${b.name}</div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-slsc-navy">${b.name}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px] font-bold border border-slate-200">${bookingRef}</span>
+              </div>
               <div class="text-xs text-slsc-blue font-semibold mt-0.5">${u.name} <span class="font-normal text-slate-500">(${roomNamesStr})</span></div>
             </td>
             <td class="py-3 px-4">
-              <div class="font-bold text-slate-900">${bk.officerRank} ${bk.officerName}</div>
-              <div class="text-xs text-slate-500 mt-0.5">Offr No: <span class="font-semibold text-slate-700">${bk.officerOffrNo}</span> ${bk.officerUnit ? `• ${bk.officerUnit}` : ''}</div>
+              <div class="font-bold text-slate-900">${formatPersonFullDisplay(bk.officerRank, bk.officerName)}</div>
+              ${(hasValidOffrNo(bk.officerOffrNo) || bk.officerUnit) ? `
+                <div class="text-xs text-slate-500 mt-0.5">
+                  ${hasValidOffrNo(bk.officerOffrNo) ? `Offr No: <span class="font-semibold text-slate-700">${bk.officerOffrNo}</span>` : ''}
+                  ${(hasValidOffrNo(bk.officerOffrNo) && bk.officerUnit) ? ' • ' : ''}
+                  ${bk.officerUnit ? bk.officerUnit : ''}
+                </div>
+              ` : ''}
             </td>
             <td class="py-3 px-4 font-semibold text-slate-700 whitespace-nowrap">${formatDisplayDate(bk.checkIn)}</td>
             <td class="py-3 px-4 font-semibold text-slate-700 whitespace-nowrap">${formatDisplayDate(bk.checkOut)}</td>
@@ -1698,7 +1802,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
           const bookedUnit = getUnitById(bId, bk.unitId);
           if (bookedUnit?.isEntireBungalow) {
             roomConflict = true;
-            conflictMsg = `Entire Bungalow is already booked by ${bk.officerRank} ${bk.officerName} (${bk.officerOffrNo}) from ${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}.`;
+            conflictMsg = `Entire Bungalow is already booked by ${formatPersonFullDisplay(bk.officerRank, bk.officerName)} from ${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}.`;
             return;
           }
           const bookedRooms = bk.selectedRooms || [];
@@ -1706,7 +1810,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
           if (overlap) {
             roomConflict = true;
             const roomNames = unit.rooms.filter(r => bookedRooms.includes(r.id)).map(r => r.name).join(', ');
-            conflictMsg = `Selected room(s) already booked by ${bk.officerRank} ${bk.officerName} (${roomNames}) from ${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}.`;
+            conflictMsg = `Selected room(s) already booked by ${formatPersonFullDisplay(bk.officerRank, bk.officerName)} (${roomNames}) from ${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}.`;
           }
         });
       } else {
@@ -1714,7 +1818,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
           roomConflict = true;
           const bk = conflictingBookings[0];
           const bookedUnit = getUnitById(bId, bk.unitId);
-          conflictMsg = `${bookedUnit.name} already booked by ${bk.officerRank} ${bk.officerName} (${bk.officerOffrNo}) from ${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}.`;
+          conflictMsg = `${bookedUnit.name} already booked by ${formatPersonFullDisplay(bk.officerRank, bk.officerName)} from ${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}.`;
         }
       }
 
@@ -1735,36 +1839,72 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
     window.handlePersonnelAutocomplete = function (queryText) {
       const dropdown = document.getElementById('personnelDropdownList');
       const clearBtn = document.getElementById('clearSelectedPersonBtn');
-      const q = (queryText || '').toLowerCase().trim();
+      const rawText = (queryText || '').trim();
+      const q = rawText.toLowerCase();
+
+      const form = document.getElementById('bookingForm');
+      if (form) {
+        delete form.dataset.officerName;
+        delete form.dataset.officerRank;
+        delete form.dataset.officerOffrNo;
+        delete form.dataset.officerUnit;
+        form.dataset.isNewPerson = 'false';
+      }
+      document.getElementById('selectedPersonnelId').value = '';
+      document.getElementById('selectedPersonnelCard').classList.add('hidden');
 
       if (q.length > 0) clearBtn.classList.remove('hidden');
       else clearBtn.classList.add('hidden');
 
       const matches = state.personnel.filter(p => {
         if (!q) return true;
-        return `${p.offrNo} ${p.rank} ${p.name} ${p.unit}`.toLowerCase().includes(q);
+        return `${p.offrNo || ''} ${p.rank || ''} ${p.name || ''} ${p.unit || ''}`.toLowerCase().includes(q);
       });
 
       window._lastAutocompleteMatches = matches;
 
-      if (matches.length === 0) {
-        dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">No matching personnel found. Click "+ Add New Person" above.</div>`;
+      const exactMatch = state.personnel.some(p =>
+        formatPersonFullDisplay(p.rank, p.name).toLowerCase() === q ||
+        (p.name || '').trim().toLowerCase() === q
+      );
+
+      let quickAddBannerHtml = '';
+      if (rawText.length > 0 && !exactMatch) {
+        const escapedDisplay = rawText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        quickAddBannerHtml = `
+          <div onclick="window.selectNewTypedPersonnel()" class="p-3 bg-emerald-50 hover:bg-emerald-100 cursor-pointer transition flex items-center justify-between gap-2 border-b border-emerald-200">
+            <div>
+              <div class="text-xs font-extrabold text-emerald-900">+ Add "${escapedDisplay}" as New Person</div>
+              <div class="text-[11px] text-emerald-700">Saves to Personnel Directory & books immediately (No Offr No/Rank needed)</div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold bg-emerald-600 text-white px-2.5 py-1 rounded-lg">Use Name ✓</span>
+          </div>
+        `;
+      }
+
+      if (matches.length === 0 && !quickAddBannerHtml) {
+        dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">Start typing a name to search or add a new person.</div>`;
         dropdown.classList.remove('hidden');
         return;
       }
 
-      dropdown.innerHTML = matches.map((p, idx) => `
-        <div onclick="window.selectPersonnelByIndex(${idx})" class="p-2.5 hover:bg-blue-50 cursor-pointer transition flex items-center justify-between">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slsc-navy text-white">${p.offrNo}</span>
-              <span class="text-xs font-bold text-slate-900">${p.rank} ${p.name}</span>
+      const matchesHtml = matches.map((p, idx) => {
+        const validOffr = hasValidOffrNo(p.offrNo);
+        return `
+          <div onclick="window.selectPersonnelByIndex(${idx})" class="p-2.5 hover:bg-blue-50 cursor-pointer transition flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                ${validOffr ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slsc-navy text-white">${p.offrNo}</span>` : ''}
+                <span class="text-xs font-bold text-slate-900">${formatPersonFullDisplay(p.rank, p.name)}</span>
+              </div>
+              ${p.unit ? `<div class="text-[11px] text-slate-500 mt-0.5">${p.unit}</div>` : ''}
             </div>
-            ${p.unit ? `<div class="text-[11px] text-slate-500 mt-0.5">${p.unit}</div>` : ''}
+            <span class="text-[11px] font-bold text-slsc-blue">Select →</span>
           </div>
-          <span class="text-[11px] font-bold text-slsc-blue">Select →</span>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+
+      dropdown.innerHTML = quickAddBannerHtml + matchesHtml;
       dropdown.classList.remove('hidden');
     };
 
@@ -1774,6 +1914,14 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
       document.getElementById('clearSelectedPersonBtn').classList.add('hidden');
       document.getElementById('selectedPersonnelCard').classList.add('hidden');
       document.getElementById('personnelDropdownList').classList.add('hidden');
+      const form = document.getElementById('bookingForm');
+      if (form) {
+        delete form.dataset.officerName;
+        delete form.dataset.officerRank;
+        delete form.dataset.officerOffrNo;
+        delete form.dataset.officerUnit;
+        form.dataset.isNewPerson = 'false';
+      }
     };
 
     window.openBookingModal = function (preselectBungalowId = null, preselectUnitId = null, preselectDate = null) {
@@ -1842,7 +1990,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
       const rawInput = document.getElementById('personnelSearchInput').value.trim();
 
       if (!form.dataset.officerName && !rawInput) {
-        showToast('Please select an officer from the list.', 'error');
+        showToast('Please select or type an officer / guest name.', 'error');
         return;
       }
 
@@ -1850,11 +1998,53 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
       const bId = document.getElementById('bookingBungalowSelect').value;
       const uId = document.getElementById('bookingUnitSelect').value;
       const unit = getUnitById(bId, uId);
+      const contactPhone = document.getElementById('bookingContactPhone').value.trim();
+      let personnelId = document.getElementById('selectedPersonnelId').value || '';
 
       const checkboxes = document.querySelectorAll('input[name="bookingRoomCheckbox"]:checked');
       const selectedRooms = checkboxes.length > 0
         ? Array.from(checkboxes).map(cb => cb.value)
         : unit.rooms.map(r => r.id);
+
+      const resolvedName = (form.dataset.officerName || rawInput).trim();
+      const resolvedRank = (form.dataset.officerRank || '').trim();
+      const resolvedOffrNo = hasValidOffrNo(form.dataset.officerOffrNo) ? form.dataset.officerOffrNo.trim() : '-';
+      const resolvedUnit = (form.dataset.officerUnit || '').trim();
+
+      const alreadyExists = state.personnel.some(p =>
+        (personnelId && (p.id === personnelId || p.docId === personnelId)) ||
+        formatPersonFullDisplay(p.rank, p.name).toLowerCase() === formatPersonFullDisplay(resolvedRank, resolvedName).toLowerCase() ||
+        (p.name || '').trim().toLowerCase() === resolvedName.toLowerCase()
+      );
+
+      let autoCreatedPerson = false;
+      if (!alreadyExists && resolvedName) {
+        const newPersonId = 'P_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const newPersonRecord = {
+          id: newPersonId,
+          offrNo: '-',
+          rank: resolvedRank,
+          name: resolvedName,
+          unit: resolvedUnit,
+          phone: contactPhone,
+          notes: 'Added via Booking'
+        };
+
+        try {
+          if (state.db && state.user) {
+            const personnelCol = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'personnel');
+            await setDoc(doc(personnelCol, newPersonId), newPersonRecord, { merge: true });
+          } else {
+            state.personnel.push(newPersonRecord);
+            document.getElementById('personnelCountBadge').textContent = state.personnel.length;
+            renderPersonnelDirectoryTable();
+          }
+          personnelId = newPersonId;
+          autoCreatedPerson = true;
+        } catch (pErr) {
+          console.error('Auto-create personnel error:', pErr);
+        }
+      }
 
       const bookingPayload = {
         bungalowId: bId,
@@ -1862,12 +2052,12 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
         selectedRooms: selectedRooms,
         checkIn: document.getElementById('bookingCheckIn').value,
         checkOut: document.getElementById('bookingCheckOut').value,
-        personnelId: document.getElementById('selectedPersonnelId').value || '',
-        officerOffrNo: form.dataset.officerOffrNo || 'N/A',
-        officerRank: form.dataset.officerRank || '',
-        officerName: form.dataset.officerName || rawInput,
-        officerUnit: form.dataset.officerUnit || '',
-        contactPhone: document.getElementById('bookingContactPhone').value.trim(),
+        personnelId: personnelId,
+        officerOffrNo: resolvedOffrNo,
+        officerRank: resolvedRank,
+        officerName: resolvedName,
+        officerUnit: resolvedUnit,
+        contactPhone: contactPhone,
         remarks: document.getElementById('bookingRemarks').value.trim(),
         updatedAt: new Date().toISOString()
       };
@@ -1880,7 +2070,9 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
             showToast('Booking updated successfully!');
           } else {
             await addDoc(bookingsCol, bookingPayload);
-            showToast('New bungalow booking confirmed!');
+            showToast(autoCreatedPerson
+              ? `Saved "${resolvedName}" to Personnel & confirmed booking!`
+              : 'New bungalow booking confirmed!');
           }
         } else {
           if (editId) {
@@ -1890,7 +2082,9 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
             state.bookings.push({ id: 'local_' + Date.now(), ...bookingPayload });
           }
           renderAllViews();
-          showToast('Booking saved (Local Mode).');
+          showToast(autoCreatedPerson
+            ? `Saved "${resolvedName}" to Personnel & confirmed booking!`
+            : 'Booking saved (Local Mode).');
         }
 
         state.selectedBungalowId = bookingPayload.bungalowId;
@@ -1909,7 +2103,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
 
       document.getElementById('confirmDialogTitle').textContent = 'Delete Bungalow Booking?';
       document.getElementById('confirmDialogMessage').textContent =
-        `Remove reservation for ${bk.officerRank} ${bk.officerName} (${formatDisplayDate(bk.checkIn)} – ${formatDisplayDate(bk.checkOut)})?`;
+        `Remove reservation for ${formatPersonFullDisplay(bk.officerRank, bk.officerName)} (${formatDisplayDate(bk.checkIn)} – ${formatDisplayDate(bk.checkOut)})?`;
 
       const proceedBtn = document.getElementById('confirmDialogProceedBtn');
       proceedBtn.onclick = async () => {
@@ -2021,10 +2215,10 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
 
       window.switchPersonnelTab('single', false);
       document.getElementById('editPersonDocId').value = p.docId || p.id;
-      document.getElementById('singlePersonFormTitle').textContent = `Edit Record: ${p.offrNo}`;
-      document.getElementById('personOffrNoInput').value = p.offrNo;
-      document.getElementById('personRankInput').value = p.rank;
-      document.getElementById('personNameInput').value = p.name;
+      document.getElementById('singlePersonFormTitle').textContent = `Edit Record: ${p.name}`;
+      document.getElementById('personOffrNoInput').value = hasValidOffrNo(p.offrNo) ? p.offrNo : '';
+      document.getElementById('personRankInput').value = p.rank || '';
+      document.getElementById('personNameInput').value = p.name || '';
       document.getElementById('personUnitInput').value = p.unit || '';
       document.getElementById('personPhoneInput').value = p.phone || '';
       document.getElementById('personNotesInput').value = p.notes || '';
@@ -2035,14 +2229,16 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
       if (!state.isAdmin) return;
 
       const existingDocId = document.getElementById('editPersonDocId').value;
-      const offrNo = document.getElementById('personOffrNoInput').value.trim();
+      const offrNoRaw = document.getElementById('personOffrNoInput').value.trim();
+      const offrNo = hasValidOffrNo(offrNoRaw) ? offrNoRaw : '-';
       const rank = document.getElementById('personRankInput').value.trim();
       const name = document.getElementById('personNameInput').value.trim();
       const unit = document.getElementById('personUnitInput').value.trim();
       const phone = document.getElementById('personPhoneInput').value.trim();
       const notes = document.getElementById('personNotesInput').value.trim();
 
-      const sanitizedId = existingDocId || offrNo.replace(/[^a-zA-Z0-9]/g, '_') || ('P_' + Date.now());
+      const idBase = hasValidOffrNo(offrNo) ? offrNo : name;
+      const sanitizedId = existingDocId || idBase.replace(/[^a-zA-Z0-9]/g, '_') || ('P_' + Date.now());
       const record = { id: sanitizedId, offrNo, rank, name, unit, phone, notes };
 
       try {
@@ -2053,9 +2249,10 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
           const idx = state.personnel.findIndex(p => p.id === sanitizedId);
           if (idx !== -1) state.personnel[idx] = record;
           else state.personnel.push(record);
+          document.getElementById('personnelCountBadge').textContent = state.personnel.length;
           renderPersonnelDirectoryTable();
         }
-        showToast(`Saved ${rank} ${name} to directory!`);
+        showToast(`Saved ${formatPersonFullDisplay(rank, name)} to directory!`);
         window.switchPersonnelTab('list');
       } catch (err) {
         console.error('Save personnel error:', err);
@@ -2076,22 +2273,34 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
 
       for (const line of lines) {
         const parts = line.includes('\t') ? line.split('\t') : line.split(',');
-        if (parts.length < 3) continue;
+        if (parts.length < 1) continue;
 
-        const offrNo = parts[0].trim();
-        const rank = parts[1].trim();
-        const name = parts[2].trim();
-        const unit = (parts[3] || '').trim();
-        const phone = (parts[4] || '').trim();
+        let offrNo = '-';
+        let rank = '';
+        let name = '';
+        let unit = '';
+        let phone = '';
 
-        if (offrNo.toUpperCase() === 'OFFR NO' || name.toUpperCase() === 'NAME') continue;
+        if (parts.length >= 3) {
+          offrNo = hasValidOffrNo(parts[0]) ? parts[0].trim() : '-';
+          rank = (parts[1] || '').trim();
+          name = (parts[2] || '').trim();
+          unit = (parts[3] || '').trim();
+          phone = (parts[4] || '').trim();
+        } else {
+          name = (parts[0] || '').trim();
+          unit = (parts[1] || '').trim();
+        }
 
-        const sanitizedId = offrNo.replace(/[^a-zA-Z0-9]/g, '_') || ('P_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+        if (!name || offrNo.toUpperCase() === 'OFFR NO' || name.toUpperCase() === 'NAME') continue;
+
+        const idSeed = hasValidOffrNo(offrNo) ? offrNo : name;
+        const sanitizedId = idSeed.replace(/[^a-zA-Z0-9]/g, '_') || ('P_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
         parsedRecords.push({ id: sanitizedId, offrNo, rank, name, unit, phone, notes: '' });
       }
 
       if (parsedRecords.length === 0) {
-        showToast('No valid rows detected. Format: Offr No | Rank | Name | Unit', 'error');
+        showToast('No valid rows detected. Format: Offr No | Rank | Name | Unit (or Name only)', 'error');
         return;
       }
 
@@ -2107,6 +2316,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
             if (idx !== -1) state.personnel[idx] = rec;
             else state.personnel.push(rec);
           }
+          document.getElementById('personnelCountBadge').textContent = state.personnel.length;
           renderPersonnelDirectoryTable();
         }
         document.getElementById('bulkPasteTextarea').value = '';
@@ -2137,13 +2347,13 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
         return;
       }
 
-      let csvContent = "Booking ID,Bungalow,Unit/Floor,Officer No,Rank,Name,Unit,Check-In,Check-Out,Contact Phone,Remarks\r\n";
+      let csvContent = "Booking Ref ID,Bungalow,Unit/Floor,Officer No,Rank,Name,Unit,Check-In,Check-Out,Contact Phone,Remarks\r\n";
 
       state.bookings.forEach(bk => {
         const b = getBungalowById(bk.bungalowId);
         const u = getUnitById(bk.bungalowId, bk.unitId);
         const row = [
-          bk.id,
+          getBookingRefCode(bk),
           `"${b.name.replace(/"/g, '""')}"`,
           `"${u.name.replace(/"/g, '""')}"`,
           `"${(bk.officerOffrNo || '').replace(/"/g, '""')}"`,
@@ -2373,6 +2583,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
           const roomNamesStr = bk.selectedRooms && unit.rooms && unit.rooms.length > 1
             ? unit.rooms.filter(r => bk.selectedRooms.includes(r.id)).map(r => `${r.name} (${r.type})`).join(', ')
             : unit.capacity;
+          const validOffr = hasValidOffrNo(bk.officerOffrNo);
 
           return `
             <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-2xs space-y-1.5">
@@ -2382,13 +2593,15 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
               </div>
               <p class="text-xs font-bold text-slsc-blue">${roomNamesStr}</p>
               <p class="text-xs sm:text-sm font-bold text-slate-900">
-                ${bk.officerRank} ${bk.officerName}
+                ${formatPersonFullDisplay(bk.officerRank, bk.officerName)}
               </p>
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600">
-                <span><strong>Offr No:</strong> ${bk.officerOffrNo}</span>
-                ${bk.officerUnit ? `<span><strong>Unit:</strong> ${bk.officerUnit}</span>` : ''}
-                ${bk.contactPhone ? `<span><strong>Tel:</strong> ${bk.contactPhone}</span>` : ''}
-              </div>
+              ${(validOffr || bk.officerUnit || bk.contactPhone) ? `
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600">
+                  ${validOffr ? `<span><strong>Offr No:</strong> ${bk.officerOffrNo}</span>` : ''}
+                  ${bk.officerUnit ? `<span><strong>Unit:</strong> ${bk.officerUnit}</span>` : ''}
+                  ${bk.contactPhone ? `<span><strong>Tel:</strong> ${bk.contactPhone}</span>` : ''}
+                </div>
+              ` : ''}
               ${bk.remarks ? `<p class="text-[11px] text-slate-500 italic">Note: ${bk.remarks}</p>` : ''}
             </div>
           `;
@@ -2408,7 +2621,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
           return `
             <div onclick="selectCalendarDate('${bk.checkIn}')" class="bg-white hover:bg-blue-50/60 border border-slate-200 rounded-xl p-2.5 text-xs flex items-center justify-between gap-2 cursor-pointer transition">
               <div>
-                <div class="font-bold text-slate-800">${bk.officerRank} ${bk.officerName}</div>
+                <div class="font-bold text-slate-800">${formatPersonFullDisplay(bk.officerRank, bk.officerName)}</div>
                 <div class="text-[11px] text-slsc-blue font-medium">${u.name}</div>
               </div>
               <div class="text-right shrink-0 text-[11px] font-semibold text-slate-600">
@@ -2486,7 +2699,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
         const todayDot = isToday ? `<span class="w-1.5 h-1.5 rounded-full bg-slsc-blue" title="Today"></span>` : '';
 
         const firstBooker = dayBookings[0]
-          ? `<div class="text-[10px] truncate font-semibold opacity-85 hidden md:block">${dayBookings[0].officerRank} ${dayBookings[0].officerName.split(' ')[0]}</div>`
+          ? `<div class="text-[10px] truncate font-semibold opacity-85 hidden md:block">${formatPersonFullDisplay(dayBookings[0].officerRank, dayBookings[0].officerName.split(' ')[0])}</div>`
           : '';
 
         cellsHtml += `
@@ -2526,6 +2739,12 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
         listEl.innerHTML = dayBookings.map(bk => {
           const b = getBungalowById(bk.bungalowId);
           const u = getUnitById(bk.bungalowId, bk.unitId);
+          const metaParts = [
+            hasValidOffrNo(bk.officerOffrNo) ? bk.officerOffrNo : '',
+            bk.officerUnit || '',
+            `${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}`
+          ].filter(Boolean);
+
           return `
             <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-2xs space-y-1.5">
               <div class="flex items-center justify-between gap-2">
@@ -2535,9 +2754,9 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
                 ` : ''}
               </div>
               <div class="text-xs font-bold text-slsc-blue">${u.name}</div>
-              <div class="text-xs sm:text-sm font-bold text-slate-900">${bk.officerRank} ${bk.officerName}</div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900">${formatPersonFullDisplay(bk.officerRank, bk.officerName)}</div>
               <div class="text-[11px] text-slate-600">
-                ${bk.officerOffrNo} ${bk.officerUnit ? `• ${bk.officerUnit}` : ''} • ${formatDisplayDate(bk.checkIn)} to ${formatDisplayDate(bk.checkOut)}
+                ${metaParts.join(' • ')}
               </div>
             </div>
           `;
@@ -2552,13 +2771,13 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
 
       const filtered = state.personnel.filter(p => {
         if (!q) return true;
-        return `${p.offrNo} ${p.rank} ${p.name} ${p.unit} ${p.phone || ''}`.toLowerCase().includes(q);
+        return `${p.offrNo || ''} ${p.rank || ''} ${p.name || ''} ${p.unit || ''} ${p.phone || ''}`.toLowerCase().includes(q);
       });
 
       tbody.innerHTML = filtered.map(p => `
         <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 font-bold text-slsc-navy whitespace-nowrap">${p.offrNo}</td>
-          <td class="py-3 px-4 font-semibold text-slate-700 whitespace-nowrap">${p.rank}</td>
+          <td class="py-3 px-4 font-bold text-slsc-navy whitespace-nowrap">${hasValidOffrNo(p.offrNo) ? p.offrNo : '-'}</td>
+          <td class="py-3 px-4 font-semibold text-slate-700 whitespace-nowrap">${p.rank || '-'}</td>
           <td class="py-3 px-4 font-medium text-slate-900">${p.name}</td>
           <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${p.unit || '-'}</td>
           <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${p.phone || '-'}</td>
@@ -2775,6 +2994,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
 
       document.getElementById('scheduleBungalowFilter').innerHTML = bungalowOptionsHtml;
       document.getElementById('calendarBungalowSelect').innerHTML = bungalowOptionsHtml;
+      syncScheduleYearOptions();
       window.handleCalendarBungalowChange('ALL');
 
       checkUrlAdminParam();
