@@ -1073,11 +1073,12 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
       { id: 't21', no: '5', filterKey: 'Menerigama', unit: '5 SLSC (Menerigama)', item: 'Location for functions (More than 20 pers)', slsc: '5,000.00', other: '9,000.00', civil: '20,000.00' },
       { id: 't22', no: '5', filterKey: 'Menerigama', unit: '5 SLSC (Menerigama)', item: 'Entire bungalow', slsc: '8,000.00', other: '14,000.00', civil: '25,000.00' },
 
-      { id: 't19', no: '6', filterKey: 'Kilinochchi', unit: '1 SLSC (Kilinochchi)', item: 'Cabana (Per Unit)', slsc: '1,500.00', other: '2,500.00', civil: '3,500.00' }
+      { id: 't19', no: '6', filterKey: 'Kilinochchi', unit: '1 SLSC (Kilinochchi)', item: 'Room 1, Room 2 & Room 3 (Per Room / Cabana Unit)', slsc: '1,500.00', other: '2,500.00', civil: '3,500.00' }
     ];
 
     // -----------------------------------------------------------------------
     // 1. EXACT 6 MAIN BUNGALOWS & SUB-UNITS CONFIGURATION
+    // Kilinochchi has Room 1, Room 2, and Room 3 as separate bookable units
     // -----------------------------------------------------------------------
     const BUNGALOWS = [
       {
@@ -1119,7 +1120,9 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
         name: "Officers' Holiday Bungalow - Kilinochchi",
         location: 'Kilinochchi',
         units: [
-          { id: 'kili_cabana', name: 'Officers Cabana', capacity: '03 Rooms (Complete Cabana)', ac: 'A/C', allowIndividualRooms: false, rooms: [{ id: 'r1', name: 'Room 1', type: 'A/C' }, { id: 'r2', name: 'Room 2', type: 'A/C' }, { id: 'r3', name: 'Room 3', type: 'A/C' }] }
+          { id: 'kili_room_1', name: 'Room 1', capacity: '01 Room', ac: 'A/C', allowIndividualRooms: false, rooms: [{ id: 'room_1', name: 'Room 1', type: 'A/C' }] },
+          { id: 'kili_room_2', name: 'Room 2', capacity: '01 Room', ac: 'A/C', allowIndividualRooms: false, rooms: [{ id: 'room_2', name: 'Room 2', type: 'A/C' }] },
+          { id: 'kili_room_3', name: 'Room 3', capacity: '01 Room', ac: 'A/C', allowIndividualRooms: false, rooms: [{ id: 'room_3', name: 'Room 3', type: 'A/C' }] }
         ]
       },
       {
@@ -1248,6 +1251,8 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
       return b.units.find(u => u.id === unitId) || b.units[0];
     }
 
+    // Each unit (including kili_room_1, kili_room_2, kili_room_3) is independent
+    // unless a booking targets an explicit "Entire Bungalow" unit.
     function doesBookingAffectUnit(bungalowId, unitId, bk) {
       if (bk.bungalowId !== bungalowId) return false;
       if (bk.unitId === unitId) return true;
@@ -1704,7 +1709,7 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
 
         const roomNamesStr = (u.allowIndividualRooms && bk.selectedRooms && u.rooms)
           ? u.rooms.filter(r => bk.selectedRooms.includes(r.id)).map(r => r.name).join(', ')
-          : (u.isEntireBungalow ? 'Entire Bungalow' : 'Complete Floor / Unit');
+          : (u.isEntireBungalow ? 'Entire Bungalow' : u.capacity);
         const bookingRef = getBookingRefCode(bk);
 
         return `
@@ -2422,17 +2427,14 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
       return state.bookings.filter(bk => {
         if (bFilter !== 'ALL' && bk.bungalowId !== bFilter) return false;
 
-        // Match Check-In Year
         if (yFilter !== 'ALL') {
           if (!bk.checkIn || !bk.checkIn.startsWith(`${yFilter}-`)) return false;
         }
 
-        // Match Check-In Month
         if (mFilter) {
           if (!bk.checkIn || !bk.checkIn.startsWith(mFilter)) return false;
         }
 
-        // Match Exact Check-In Date
         if (exactDate) {
           if (bk.checkIn !== exactDate) return false;
         }
@@ -2476,12 +2478,10 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
     window.openExportBookingsModal = function () {
       if (!state.isAdmin) return;
 
-      // Sync bungalow options
       const expBungalow = document.getElementById('exportBungalowFilter');
       expBungalow.innerHTML = `<option value="ALL">All 6 Bungalows</option>` +
         BUNGALOWS.map(b => `<option value="${b.id}">${b.number}. ${b.name}</option>`).join('');
 
-      // Sync year options
       const yearsSet = new Set([String(new Date().getFullYear())]);
       state.bookings.forEach(bk => {
         if (bk.checkIn && bk.checkIn.length >= 4) yearsSet.add(bk.checkIn.slice(0, 4));
@@ -2492,7 +2492,6 @@ O/65002	Maj	CD Fernando	3 SLSC" class="w-full p-3 rounded-xl border border-slate
       expYear.innerHTML = `<option value="ALL">All Years</option>` +
         sortedYears.map(yr => `<option value="${yr}">${yr}</option>`).join('');
 
-      // Pre-fill from current Schedule tab filters if active
       expBungalow.value = document.getElementById('scheduleBungalowFilter')?.value || 'ALL';
       expYear.value = document.getElementById('scheduleYearFilter')?.value || 'ALL';
       document.getElementById('exportMonthFilter').value = document.getElementById('scheduleMonthFilter')?.value || '';
